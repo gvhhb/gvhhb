@@ -1,17 +1,11 @@
-# gvhhb
-
-Photographer / Documentary / Film / Computers
-
-I take photos, build things, and occasionally wonder why they work.
-
-Currently messing with:
-
-- **OBED** — a local-first editor for photographers & writers
-- **Obscura** — a platform for photographic & documentary work
-
-Interested in photography, film, places, people, software, and whatever happens when those things overlap.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="github-snake-dark.svg" />
-  <img alt="github-snake" src="github-snake.svg" />
-</picture>
+<!-- GVHHB — dossier poster. Assets: assets/dossier.svg; snake is regenerated daily by .github/workflows/snake.yml -->
+<div align="center">
+  <img src="assets/dossier.svg" width="100%" alt="GVHHB — dossier poster. Photographer / Documentary / Film / Computers. Statement: I take photos, build things, and occasionally wonder why they work. Five contact-sheet panels: Optic, Reel, Terrain, Crowd, Machine." />
+</div>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="github-snake.svg" />
+    <img alt="github-snake" src="github-snake.svg" width="100%" />
+  </picture>
+</div>
