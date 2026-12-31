@@ -30,6 +30,55 @@ jobs:
             github-snake.svg
             github-snake-dark.svg?palette=github-dark
 
+      - name: regrade snake palette
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          LIGHT = {
+              "cb": "#e6dfd014", "cs": "#c74437", "ce": "#171b19", "c0": "#171b19",
+              "c1": "#3a2927", "c2": "#5e2f2a", "c3": "#8a382f", "c4": "#c74437",
+          }
+          DARK = {
+              "cb": "#e6dfd01a", "cs": "#d65446", "ce": "#171b19", "c0": "#171b19",
+              "c1": "#3d2a28", "c2": "#64302b", "c3": "#96392f", "c4": "#d65446",
+          }
+
+          HEAD = (
+              '<rect x="-40" y="-56" width="928" height="248" fill="#0c0e0e"/>'
+              '<text x="2" y="-26" font-family="\'Courier New\', Courier, monospace" font-size="13" font-weight="bold" letter-spacing="2" fill="#c49a45">CONTRIBUTION RECORD / 52 WEEKS</text>'
+              '<text x="848" y="-26" text-anchor="end" font-family="\'Courier New\', Courier, monospace" font-size="12" font-weight="bold" letter-spacing="1.6" fill="#b9b2a3">СИГНАЛ 02 / ДИНАМИКА</text>'
+              '<line x1="-40" y1="-55" x2="888" y2="-55" stroke="#e6dfd0" stroke-width="1.5" opacity="0.28"/>'
+              '<line x1="-40" y1="191" x2="888" y2="191" stroke="#e6dfd0" stroke-width="1.5" opacity="0.28"/>'
+              '<text x="2" y="180" font-family="\'Courier New\', Courier, monospace" font-size="11" font-weight="bold" letter-spacing="1.4" fill="#7fa39a">GRID: WEEKS × DAYS / SHADED: ACTIVITY DENSITY</text>'
+              '<text x="848" y="180" text-anchor="end" font-family="\'Courier New\', Courier, monospace" font-size="11" font-weight="bold" letter-spacing="1.4" fill="#b9b2a3">СЕКТОР 04 / АРХИВ</text>'
+          )
+          TAIL = (
+              '<rect x="-40" y="-56" width="928" height="248" fill="url(#snkScan)" pointer-events="none"/>'
+          )
+
+          def regrade(path, colors):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding="utf-8")
+              for var, val in colors.items():
+                  s = re.sub(rf"--{var}:[^;}}]+", f"--{var}:{val}", s, count=1)
+              s = s.replace(
+                  'viewBox="-16 -32 880 192" width="880" height="192"',
+                  'viewBox="-40 -56 928 248" width="928" height="248"',
+                  1,
+              )
+              s = s.replace(
+                  "</desc>",
+                  "</desc>" + HEAD + '<defs><pattern id="snkScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#e6dfd0" opacity="0.045"/></pattern></defs>',
+                  1,
+              )
+              s = s.replace("</svg>", TAIL + "</svg>", 1)
+              p.write_text(s, encoding="utf-8")
+
+          regrade("github-snake.svg", LIGHT)
+          regrade("github-snake-dark.svg", DARK)
+          PY
+
       - name: push images back
         run: |
           git config user.name "github-actions[bot]"
